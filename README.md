@@ -62,7 +62,7 @@ Tested automatically against real Home Assistant in Docker (`npm run e2e`, see b
 | 2024.8.0 (min) | ✓       | ✓        | ✓                            | ✓             | ✓                |
 | 2026.11.2      | ✓       | ✓        | ✓                            | ✓             | ✓                |
 
-The Shelly checks emulate the panel (1440 × 720, touch, Android WebView user agent, and an engine
+The Shelly checks emulate the panel (960 × 480 at 1.5x, touch, its WebView user agent, and an engine
 without `color-mix()`). Emulation cannot prove the Shelly's own screen-switch swipe, the real
 WebView version or real performance; those are checked on the device.
 

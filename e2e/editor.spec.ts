@@ -22,8 +22,13 @@ async function openEditor(page: Page): Promise<Locator> {
 
 async function pickTheme(page: Page, editor: Locator, legacy: boolean, label: string) {
   if (legacy) {
-    await editor.locator('ha-selector-select').nth(1).locator('ha-select').click();
-    await page.getByRole('option', { name: label }).click();
+    // A click while the menu is still closing from the previous pick does not reopen it.
+    const option = page.getByRole('option', { name: label });
+    await expect(async () => {
+      await editor.locator('ha-selector-select').nth(1).locator('ha-select').click();
+      await expect(option).toBeVisible({ timeout: 1000 });
+    }).toPass();
+    await option.click();
   } else {
     await editor.getByText(label, { exact: true }).click();
   }

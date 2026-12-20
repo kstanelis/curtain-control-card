@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Curtain card · panel check</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 12px 16px;
+        background: #1c1c1c;
+        color: #e1e1e1;
+        font:
+          15px/1.5 system-ui,
+          sans-serif;
+      }
+      dt {
+        color: #9b9b9b;
+        font-size: 12px;
+      }
+      dd {
+        margin: 0 0 8px;
+        word-break: break-word;
+      }
+      .ok {
+        color: #66bb6a;
+      }
+      .bad {
+        color: #ef5350;
+      }
+    </style>
+  </head>
+  <body>
+    <dl id="out"></dl>
+    <script>
+      // What the card depends on, as this browser engine sees it.
+      const yes = (v) => [v ? 'yes' : 'no', v ? 'ok' : 'bad'];
+      const chrome = /Chrome\/(\d+)/.exec(navigator.userAgent);
+      const major = chrome ? Number(chrome[1]) : null;
+      const rows = [
+        ['User agent', [navigator.userAgent]],
+        [
+          'Chromium version',
+          major === null
+            ? ['unknown (no Chrome/ in the user agent)']
+            : [
+                `${major}${major < 111 ? ' (below 111: fallback colours)' : ''}`,
+                major < 111 ? 'bad' : 'ok',
+              ],
+        ],
+        ['color-mix() (card colours)', yes(CSS.supports('color', 'color-mix(in srgb, red, blue)'))],
+        ['Pointer events', yes('PointerEvent' in window)],
+        ['touch-action', yes(CSS.supports('touch-action', 'none'))],
+        ['Touch points', [String(navigator.maxTouchPoints)]],
+        [
+          'Reduced motion preferred',
+          [String(matchMedia('(prefers-reduced-motion: reduce)').matches)],
+        ],
+        ['Screen', [`${screen.width} × ${screen.height} @ ${devicePixelRatio}x`]],
+        ['This frame', [`${innerWidth} × ${innerHeight}`]],
+      ];
+      const out = document.getElementById('out');
+      for (const [label, [value, cls]] of rows) {
+        const dt = document.createElement('dt');
+        dt.textContent = label;
+        const dd = document.createElement('dd');
+        dd.textContent = value;
+        if (cls) dd.className = cls;
+        out.append(dt, dd);
+      }
+    </script>
+  </body>
+</html>

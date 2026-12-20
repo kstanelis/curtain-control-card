@@ -68,3 +68,8 @@ Each state, in pill and fabric, under auto, light and dark (use the Style / Them
 | more-info           | Tap a name: top bar shows `more-info <entity>`             | ✓       |
 | no curtains         | Edge: hint                                                 | ✓       |
 | wrap to 2 rows      | Widths: Sections 6 cols, Masonry 300                       | ✓       |
+
+## Shelly check
+
+For the owner's on-device check, see [SHELLY.md](SHELLY.md). `shelly-check.html` shows what the
+panel's WebView supports; embed it with a Webpage card (`type: iframe`).
