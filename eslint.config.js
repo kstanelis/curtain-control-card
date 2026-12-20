@@ -14,6 +14,8 @@ export default tseslint.config(
       'dev/',
       '.ha-*/',
       '.playwright-mcp/',
+      'playwright-report/',
+      'test-results/',
     ],
   },
   ...tseslint.configs.strictTypeChecked,

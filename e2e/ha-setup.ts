@@ -66,6 +66,13 @@ export function masonry() {
         ),
       },
       {
+        title: 'Missing',
+        path: 'missing',
+        cards: [
+          card({ entities: Array.from({ length: 8 }, (_, i) => `cover.cc_missing_${String(i)}`) }),
+        ],
+      },
+      {
         title: 'Content height',
         path: 'auto-height',
         cards: [

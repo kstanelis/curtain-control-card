@@ -247,6 +247,7 @@ export class CurtainControlCard extends LitElement {
       column: true,
       compact: layout.compact,
       [layout.buttons]: true,
+      'label-horizontal': layout.unavailableLabel === 'horizontal',
       [v.status]: true,
       dragging,
       live: dragging || this.keyed.has(v.key),
