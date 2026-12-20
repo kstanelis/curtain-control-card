@@ -1,6 +1,6 @@
 {
   "name": "curtain-control-card",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Vertical-slider curtain (cover) card for Home Assistant, built for wall panels",
   "private": true,
   "type": "module",
