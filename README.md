@@ -3,8 +3,6 @@
 A Home Assistant dashboard card that controls 1–8 curtains (`cover` entities) with vertical
 sliders, built for wall panels such as the Shelly Wall Display X2.
 
-> Work in progress — not released yet.
-
 ![Pill and fabric styles, light theme](docs/images/main-light.png)
 ![Pill and fabric styles, dark theme](docs/images/main-dark.png)
 
@@ -63,8 +61,28 @@ Tested automatically against real Home Assistant in Docker (`npm run e2e`, see b
 | 2026.11.2      | ✓       | ✓        | ✓                            | ✓             | ✓                |
 
 The Shelly checks emulate the panel (960 × 480 at 1.5x, touch, its WebView user agent, and an engine
-without `color-mix()`). Emulation cannot prove the Shelly's own screen-switch swipe, the real
-WebView version or real performance; those are checked on the device.
+without `color-mix()`).
+
+### Shelly Wall Display X2
+
+Checked on the device on 2026-12-20 (Shelly app 2.8.7, Chromium 128 WebView on Android 8.1; the
+card sees 960 × 480 CSS px at 1.5x):
+
+| Check                 | Result                                                     |
+| --------------------- | ---------------------------------------------------------- |
+| Colours (`color-mix`) | ✓                                                          |
+| Tap on a slider       | ✓ sets that position                                       |
+| Open, stop, close     | ✓                                                          |
+| 4 curtains            | ✓ one row in a Masonry column                              |
+| 8 curtains            | ✓ wraps into 2 rows of 4                                   |
+| Drag                  | ✗ the value follows the finger, then snaps back; see below |
+| Speed                 | the slider follows the finger with a slight lag            |
+
+**Dragging does not work on the Shelly Wall Display.** The Shelly app cancels any touch that
+travels more than a few pixels, so the card never sees the finger lift and, as for every cancelled
+touch, sends nothing. The card cannot prevent it, and other owners report the same for Home
+Assistant's own sliders on this panel. Tap the slider where you want the curtain, or use the
+buttons. Dragging works in ordinary browsers; the end-to-end tests cover it.
 
 ## Development
 
