@@ -25,11 +25,13 @@ export default defineConfig({
       name: `${t.name}-shelly`,
       testMatch: /shelly\.spec/,
       use: {
-        viewport: { width: 1440, height: 720 },
+        // As the panel reports itself: 1440 × 720 physical pixels at 1.5x.
+        viewport: { width: 960, height: 480 },
+        deviceScaleFactor: 1.5,
         hasTouch: true,
         isMobile: true,
         userAgent:
-          'Mozilla/5.0 (Linux; Android 12; Wall Display X2 Build/SQ3A; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/116.0.0.0 Safari/537.36',
+          'Mozilla/5.0 (Linux; Android 8.1.0; Pegasus Build/OPM2.171019.012; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/128.0.6613.99 Mobile Safari/537.36 ShellyStargate/2.8.7',
         baseURL: t.url,
       },
     },

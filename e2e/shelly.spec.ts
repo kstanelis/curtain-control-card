@@ -1,4 +1,4 @@
-// Shelly Wall Display X2 emulation: 1440×720, touch, Android WebView user agent.
+// Shelly Wall Display X2 emulation: 960×480 at 1.5x, touch, the panel's WebView user agent.
 import type { CDPSession, Locator, Page } from '@playwright/test';
 import { PILL_4 } from './ha-setup';
 import { expect, openView, position, setCalls, setPosition, test, trackPoint } from './fixtures';
@@ -50,7 +50,7 @@ async function scrollable(page: Page, cards: Locator): Promise<void> {
   const bottom = Math.max(
     ...(await cards.evaluateAll((els) => els.map((el) => el.getBoundingClientRect().bottom))),
   );
-  expect(bottom).toBeGreaterThan(page.viewportSize()?.height ?? 720);
+  expect(bottom).toBeGreaterThan(page.viewportSize()?.height ?? 480);
 }
 
 test.describe('Shelly Wall Display X2 emulation', () => {
@@ -101,7 +101,7 @@ test.describe('Shelly Wall Display X2 emulation', () => {
   test('control: the same drag outside a slider does scroll the page', async ({ page }) => {
     const cards = await openView(page, VIEW, 8);
     await scrollable(page, cards);
-    const vh = page.viewportSize()?.height ?? 720;
+    const vh = page.viewportSize()?.height ?? 480;
     const boxes = await cards
       .locator('button.name')
       .evaluateAll((els) =>

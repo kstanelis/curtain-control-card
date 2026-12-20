@@ -58,7 +58,7 @@ export function masonry() {
       },
       { title: 'Edge', path: 'edge', cards: [card({ entities: EDGE })] },
       {
-        // Taller than the 720 px Shelly screen, so a slider gesture that scrolled would show.
+        // Taller than the 480 px Shelly screen, so a slider gesture that scrolled would show.
         title: 'Shelly',
         path: 'shelly',
         cards: Array.from({ length: 8 }, (_, i) =>
