@@ -10,13 +10,7 @@ export default defineConfig({
   fullyParallel: false,
   workers: 1,
   reporter: [['list'], ['html', { open: 'never' }]],
-  use: {
-    trace: 'retain-on-failure',
-    screenshot: 'only-on-failure',
-    // Home Assistant reloads the page once its service worker takes control, about 3 s into a
-    // fresh browser context: mid-test.
-    serviceWorkers: 'block',
-  },
+  use: { trace: 'retain-on-failure', screenshot: 'only-on-failure' },
   projects: targets().flatMap((t) => [
     {
       name: t.name,

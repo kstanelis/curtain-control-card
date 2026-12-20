@@ -266,6 +266,7 @@ test.describe('open items', () => {
     ha,
     calls,
     openView,
+    target,
   }) => {
     const cards = await openView(MAIN, 3);
     const first = cards.nth(0);
@@ -283,6 +284,11 @@ test.describe('open items', () => {
     main.cards[0] = { ...main.cards[0], entities: [...PILL_4].reverse() } as (typeof main.cards)[0];
     await ha.call({ type: 'lovelace/config/save', url_path: 'cc-masonry', config });
     try {
+      if (target.legacy) {
+        // 2024.8 asks before it applies the new dashboard. The mouse is still held down on the
+        // track, so the toast's action is pressed without it.
+        await page.getByRole('button', { name: 'Refresh' }).dispatchEvent('click');
+      }
       await expect(first.locator('button.name').first()).toHaveText('Kitchen blind');
       // A new element: HA never calls setConfig on a card mid-drag (unit tests cover that path).
       expect(
