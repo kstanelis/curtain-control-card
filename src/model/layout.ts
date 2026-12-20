@@ -1,6 +1,7 @@
 import type { CardStyle } from '../config';
 
 export type ButtonPlacement = 'row' | 'side' | 'stacked';
+export type LabelDirection = 'vertical' | 'horizontal';
 
 export interface Layout {
   rows: 1 | 2;
@@ -9,6 +10,8 @@ export interface Layout {
   rowH: number;
   compact: boolean;
   buttons: ButtonPlacement;
+  /** Direction of the unavailable word: horizontal where a short track would clip it. */
+  unavailableLabel: LabelDirection;
   /** px: name, readout (pill), button height, header height, fabric readout chip. */
   sizes: { name: number; pct: number; btn: number; header: number; chip: number };
 }
@@ -23,6 +26,7 @@ const FABRIC_SIDE_MIN = 200;
 const BUTTON_GAP_TOTAL = 12; // two 6 px gaps between three stacked buttons
 const TRACK_MIN_STACKED = 64;
 const BODY_GAPS = 16;
+const LABEL_VERTICAL_MIN = 88;
 
 const columnWidth = (width: number, perRow: number): number =>
   Math.max(0, (width - 2 * PAD - GAP_X * (perRow - 1)) / perRow);
@@ -55,5 +59,10 @@ export function computeLayout(n: number, width: number, height: number, style: C
     buttons = 'row';
   }
 
-  return { rows, perRow, colW, rowH, compact, buttons, sizes };
+  const buttonsH = { side: 0, row: btn, stacked: 3 * btn + BUTTON_GAP_TOTAL }[buttons];
+  const trackH = Math.max(0, rowH - header - BODY_GAPS - buttonsH);
+  const unavailableLabel: LabelDirection =
+    trackH < LABEL_VERTICAL_MIN && colW > trackH ? 'horizontal' : 'vertical';
+
+  return { rows, perRow, colW, rowH, compact, buttons, unavailableLabel, sizes };
 }

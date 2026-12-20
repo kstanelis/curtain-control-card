@@ -70,6 +70,15 @@ describe('render', () => {
     expect(track.getAttribute('aria-valuenow')).toBe('65');
   });
 
+  it('the unavailable label follows the layout: vertical when tall, horizontal when short', async () => {
+    const hass = fakeHass({ 'cover.u': { state: 'unavailable', attributes: {} } });
+    const tall = await mount({ entities: ['cover.u'] }, hass);
+    expect(one(tall, '.column').classList.contains('label-horizontal')).toBe(false);
+    const short = await mount({ entities: Array.from({ length: 8 }, () => 'cover.u') }, hass);
+    expect(one(short, '.unavailable-label').textContent.trim()).toBe('Unavailable');
+    expect(one(short, '.column').classList.contains('label-horizontal')).toBe(true);
+  });
+
   it('only interactive pill fills reserve room for the handle bar', async () => {
     const hass = fakeHass({
       'cover.a': full(0),

@@ -226,6 +226,10 @@ export const cardStyles = css`
     white-space: nowrap;
     text-overflow: ellipsis;
   }
+  .label-horizontal .unavailable-label {
+    writing-mode: horizontal-tb;
+    transform: none;
+  }
   .buttons {
     display: flex;
     flex-direction: column;

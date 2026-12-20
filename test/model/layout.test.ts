@@ -55,6 +55,32 @@ describe('computeLayout', () => {
     expect(l.perRow).toBe(1);
   });
 
+  describe('unavailable label', () => {
+    it('runs vertically in a tall track', () => {
+      expect(computeLayout(4, 440, 360, 'pill').unavailableLabel).toBe('vertical');
+      expect(computeLayout(4, 1376, 360, 'fabric').unavailableLabel).toBe('vertical');
+    });
+
+    it('turns horizontal in a short track of two wrapped rows with a button row', () => {
+      // rowH 158 - header 44 - gaps 16 - buttons 40 = 58 px of track, in a 96 px column
+      expect(computeLayout(8, 440, 360, 'pill').unavailableLabel).toBe('horizontal');
+    });
+
+    it('turns horizontal in a short track beside side buttons', () => {
+      // rowH 88 - header 22 - gaps 16 = 50 px of track, in a 330 px column
+      expect(computeLayout(4, 1376, 120, 'fabric').unavailableLabel).toBe('horizontal');
+    });
+
+    it('stays vertical when the column is narrower than the short track', () => {
+      // rowH 178 - 44 - 16 - 40 = 78 px of track, in a 61 px column
+      expect(computeLayout(8, 300, 400, 'pill').unavailableLabel).toBe('vertical');
+    });
+
+    it('stays vertical before the card is measured', () => {
+      expect(computeLayout(4, 0, 0, 'pill').unavailableLabel).toBe('vertical');
+    });
+  });
+
   it.each([
     [4, 0, 0, 'pill'],
     [8, 0, 360, 'fabric'],

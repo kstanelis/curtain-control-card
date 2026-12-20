@@ -127,6 +127,32 @@ test.describe('Shelly Wall Display X2 emulation', () => {
     await expect.poll(() => scrollOffsets(page)).not.toBe(before);
   });
 
+  test('8 unavailable curtains: the label fits inside every short track', async ({
+    page,
+    target,
+  }) => {
+    const cards = await openView(page, '/cc-masonry/missing', 1);
+    const labels = cards.first().locator('.unavailable-label');
+    await expect(labels).toHaveCount(8);
+    const overflow = await labels.evaluateAll(
+      (els) =>
+        els.filter((el) => {
+          const range = document.createRange();
+          range.selectNodeContents(el);
+          const text = range.getBoundingClientRect();
+          const track = (el.parentElement ?? el).getBoundingClientRect();
+          return (
+            text.left < track.left ||
+            text.right > track.right ||
+            text.top < track.top ||
+            text.bottom > track.bottom
+          );
+        }).length,
+    );
+    expect(overflow).toBe(0);
+    await page.screenshot({ path: `e2e-screenshots/${target.name}-shelly-unavailable.png` });
+  });
+
   test('without color-mix the fallback tokens apply', async ({ page, target }) => {
     await page.addInitScript(() => {
       const supports = CSS.supports.bind(CSS);
