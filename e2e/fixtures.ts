@@ -15,6 +15,8 @@ interface Fixtures {
   consoleErrors: string[];
   /** Open a dashboard view and wait until every card has rendered its columns. */
   openView: (path: string, cards: number) => Promise<Locator>;
+  /** Stops Home Assistant reloading the page mid-test. */
+  noServiceWorkerReload: undefined;
 }
 
 const targetOf = (project: string): Target => {
@@ -60,6 +62,23 @@ export const test = base.extend<Fixtures>({
       });
       await use(errors);
       expect(errors, 'card errors in the console').toEqual([]);
+    },
+    { auto: true },
+  ],
+  // Home Assistant reloads the page when its service worker takes control: about 3 s into every
+  // fresh browser context.
+  noServiceWorkerReload: [
+    async ({ context }, use) => {
+      await context.addInitScript(() => {
+        // Absent over plain http on anything but localhost.
+        const sw = navigator.serviceWorker as ServiceWorkerContainer | undefined;
+        if (!sw) return;
+        const add = sw.addEventListener.bind(sw);
+        sw.addEventListener = (type: string, ...rest: [EventListener, boolean?]) => {
+          if (type !== 'controllerchange') add(type, ...rest);
+        };
+      });
+      await use(undefined);
     },
     { auto: true },
   ],
