@@ -96,8 +96,9 @@ MIT
 
 ## Security notes
 
-- `overrides` pins `minimatch` ≥ 11.0.1 under `@typescript-eslint/typescript-estree` and `eslint` for
-  [GHSA-g3hv-75wg-m249](https://github.com/advisories/GHSA-g3hv-75wg-m249) (dev dependency only).
+- `overrides` pins `minimatch` ≥ 11.0.10 under `@typescript-eslint/typescript-estree` and `eslint` for
+  [GHSA-g3hv-75wg-m249](https://github.com/advisories/GHSA-g3hv-75wg-m249) and
+  [GHSA-3924-r96c-gp9w](https://github.com/advisories/GHSA-3924-r96c-gp9w) (dev dependency only).
 - The bundle is built with esbuild instead of Rollup because `@rollup/plugin-node-resolve`
   depends on `deepmerge`, which has an unpatched advisory
   ([GHSA-gcqx-w48m-w2h4](https://github.com/advisories/GHSA-gcqx-w48m-w2h4)).
