@@ -149,6 +149,22 @@ describe('tap and drag', () => {
   });
 });
 
+describe('inverted curtain', () => {
+  it('shows the mirrored position and sends mirrored commands', async () => {
+    const hass = fakeHass({ 'cover.a': full(20) });
+    const el = await mount({ entities: [{ entity: 'cover.a', invert: true }] }, hass);
+    expect(readouts(el)).toEqual(['80%']);
+    await pointer(el, 'pointerdown', 50);
+    await pointer(el, 'pointerup', 50);
+    expect(readouts(el)).toEqual(['75%']);
+    one(el, 'button.open').click();
+    expect(hass.calls).toEqual([
+      SET('cover.a', 25),
+      ['cover', 'close_cover', { entity_id: 'cover.a' }],
+    ]);
+  });
+});
+
 describe('pending target', () => {
   it('shows the target while the cover catches up, then the entity again', async () => {
     let hass = fakeHass({ 'cover.a': full(20) });

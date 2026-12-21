@@ -12,7 +12,7 @@ export interface HomeAssistant {
   localize?(key: string, ...args: unknown[]): string;
   callService(domain: string, service: string, data: Record<string, unknown>): Promise<unknown>;
   /** HA 2023.9+, always present on the 2024.8 minimum. */
-  formatEntityState(stateObj: HassEntity): string;
+  formatEntityState(stateObj: HassEntity, state?: string): string;
   /** HA 2026.4+; feature-detected. */
   formatEntityName?(stateObj: HassEntity, parts: unknown[], opts?: unknown): string;
 }

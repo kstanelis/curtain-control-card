@@ -4,6 +4,8 @@ export type ThemeMode = 'auto' | 'light' | 'dark';
 export interface EntityConf {
   entity: string;
   name?: string;
+  /** Motor mounted the other way: the card mirrors position, state and open/close. */
+  invert?: true;
 }
 
 export interface CardConfig {
@@ -40,8 +42,14 @@ function normalizeEntity(item: unknown): EntityConf {
   if (!isCoverId(raw.entity)) {
     throw new Error(`Only cover entities are supported: ${raw.entity}`);
   }
+  if (raw.invert !== undefined && typeof raw.invert !== 'boolean') {
+    throw new Error(`invert must be true or false: ${raw.entity}`);
+  }
+  const conf: EntityConf = { entity: raw.entity };
   const name = typeof raw.name === 'string' ? raw.name.trim() : '';
-  return name ? { entity: raw.entity, name } : { entity: raw.entity };
+  if (name) conf.name = name;
+  if (raw.invert) conf.invert = true;
+  return conf;
 }
 
 /** Validate a raw card config and fill defaults. Throws an Error with a user-facing message. */

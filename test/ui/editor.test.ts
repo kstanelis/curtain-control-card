@@ -100,7 +100,7 @@ describe('curtain-control-card-editor', () => {
           { entity: 'cover.a', name: 'Two' },
         ],
       });
-    }).toThrow(/two different names/);
+    }).toThrow(/listed twice with different settings/);
   });
 
   it('a form change fires config-changed with defaults left out and unknown keys kept', async () => {

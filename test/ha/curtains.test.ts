@@ -14,7 +14,22 @@ describe('toCurtains', () => {
       state: 'open',
       position: 65,
       stateLabel: 'Open',
+      inverted: false,
       features: { open: true, stop: true, close: true, setPosition: true },
+    });
+  });
+
+  it('an inverted entity reads mirrored, with the label of the state shown', () => {
+    const hass = fakeHass({
+      'cover.a': { ...a, attributes: { ...a.attributes, supported_features: 5 } },
+    });
+    const [c] = toCurtains(hass, [{ entity: 'cover.a', invert: true }]);
+    expect(c).toMatchObject({
+      state: 'closed',
+      position: 35,
+      stateLabel: 'Closed',
+      inverted: true,
+      features: { open: false, stop: false, close: true, setPosition: true },
     });
   });
 

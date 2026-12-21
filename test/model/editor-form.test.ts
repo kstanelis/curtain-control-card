@@ -50,6 +50,22 @@ describe('formCanShow', () => {
     ).toBe(true);
   });
 
+  it('one entity both inverted and not cannot be shown', () => {
+    expect(formCanShow(cfg({ entities: [{ entity: 'cover.a', invert: true }, 'cover.a'] }))).toBe(
+      false,
+    );
+    expect(
+      formCanShow(
+        cfg({
+          entities: [
+            { entity: 'cover.a', invert: true },
+            { entity: 'cover.a', invert: true },
+          ],
+        }),
+      ),
+    ).toBe(true);
+  });
+
   it('two names for one entity cannot be shown', () => {
     const two = (b: unknown) => cfg({ entities: [{ entity: 'cover.a', name: 'One' }, b] });
     expect(formCanShow(two({ entity: 'cover.a', name: 'Two' }))).toBe(false);
@@ -105,6 +121,16 @@ describe('fromForm', () => {
       { entity: 'cover.a', name: 'A' },
     ]);
     expect(fromForm(named, { ...form, entity_ids: ['cover.b'] }).entities).toEqual(['cover.b']);
+  });
+
+  it('invert follows its entity through a save; removing the entity drops it', () => {
+    const inv = cfg({ entities: [{ entity: 'cover.a', invert: true }, 'cover.b'] });
+    const form = toForm(inv);
+    expect(
+      fromForm(inv, { ...form, entity_ids: ['cover.b', 'cover.a'], 'name:cover.a': 'A' }).entities,
+    ).toEqual(['cover.b', { entity: 'cover.a', name: 'A', invert: true }]);
+    expect(fromForm(inv, form).entities).toEqual([{ entity: 'cover.a', invert: true }, 'cover.b']);
+    expect(fromForm(inv, { ...form, entity_ids: ['cover.b'] }).entities).toEqual(['cover.b']);
   });
 
   it('a missing or malformed entity list becomes empty; non-string ids are dropped', () => {

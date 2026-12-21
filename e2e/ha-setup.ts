@@ -9,6 +9,7 @@ export const PILL_4 = [
   'cover.cc_bedroom',
   'cover.cc_kitchen_blind',
 ];
+export const INVERTED = 'cover.cc_bedroom';
 export const DEMO_MOVING = 'cover.living_room_window';
 export const ALL_8 = [
   ...PILL_4,
@@ -71,6 +72,11 @@ export function masonry() {
         cards: [
           card({ entities: Array.from({ length: 8 }, (_, i) => `cover.cc_missing_${String(i)}`) }),
         ],
+      },
+      {
+        title: 'Inverted',
+        path: 'inverted',
+        cards: [card({ entities: [{ entity: INVERTED, invert: true }], style: 'fabric' })],
       },
       {
         title: 'Content height',

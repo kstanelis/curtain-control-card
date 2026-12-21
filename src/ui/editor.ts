@@ -27,7 +27,7 @@ export class CurtainControlCardEditor extends LitElement {
   setConfig(raw: unknown): void {
     const config = normalizeConfig(raw, { allowEmpty: true });
     if (!formCanShow(config)) {
-      throw new Error('One entity has two different names; edit it in YAML');
+      throw new Error('One entity is listed twice with different settings; edit it in YAML');
     }
     this.use(config);
   }
