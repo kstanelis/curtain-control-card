@@ -51,16 +51,16 @@ height: 360px
 | `accent`   | any CSS colour                                        | the theme's primary colour |
 
 In Sections dashboards the card fills its grid cell and `height` is ignored. Narrow cards wrap
-the curtains into two rows. Everything except `invert` is also editable in the visual editor,
-which keeps an `invert` set in YAML.
+the curtains into two rows. Everything is also editable in the visual editor.
 
 ### A curtain that runs the other way
 
 If one motor is mounted the other way round, so Home Assistant shows it open when it is closed,
-set `invert: true` on that entity. The card then mirrors it: the position (30 % reads as 70 %),
-the open and closed states, the moving arrow, and the Open and Close buttons. Only this card
-changes; the rest of Home Assistant (the entity's own dialog, automations, voice) still sees the
-entity as it reports itself. If your integration can reverse the motor, prefer that.
+set `invert: true` on that entity, or switch on **Invert direction** for it in the visual editor.
+The card then mirrors it: the position (30 % reads as 70 %), the open and closed states, the
+moving arrow, and the Open and Close buttons. Only this card changes; the rest of Home Assistant
+(the entity's own dialog, automations, voice) still sees the entity as it reports itself. If your
+integration can reverse the motor, prefer that.
 
 ## Compatibility
 

@@ -5,7 +5,14 @@ import { entityName } from '../ha/curtains';
 import { editorSchema, type FormSection } from '../ha/editor-schema';
 import { localize, type TKey } from '../ha/i18n';
 import type { HomeAssistant } from '../ha/types';
-import { NAME_FIELD, formCanShow, fromForm, toForm, type FormData } from '../model/editor-form';
+import {
+  INVERT_FIELD,
+  NAME_FIELD,
+  formCanShow,
+  fromForm,
+  toForm,
+  type FormData,
+} from '../model/editor-form';
 
 export const EDITOR_TYPE = 'curtain-control-card-editor';
 
@@ -16,6 +23,12 @@ const LABELS: Partial<Record<string, TKey>> = {
   height: 'editor.height',
   accent: 'editor.accent',
 };
+
+/** Per-cover fields: label + the entity id the field belongs to. */
+const PER_COVER: readonly (readonly [string, TKey])[] = [
+  [NAME_FIELD, 'editor.name'],
+  [INVERT_FIELD, 'editor.invert'],
+];
 
 export class CurtainControlCardEditor extends LitElement {
   @property({ attribute: false }) hass?: HomeAssistant;
@@ -61,8 +74,10 @@ export class CurtainControlCardEditor extends LitElement {
   }
 
   private readonly label = (schema: { name: string }): string => {
-    if (schema.name.startsWith(NAME_FIELD)) {
-      return `${localize(this.hass, 'editor.name')} · ${schema.name.slice(NAME_FIELD.length)}`;
+    for (const [prefix, key] of PER_COVER) {
+      if (schema.name.startsWith(prefix)) {
+        return `${localize(this.hass, key)} · ${schema.name.slice(prefix.length)}`;
+      }
     }
     const key = LABELS[schema.name];
     return key ? localize(this.hass, key) : schema.name;

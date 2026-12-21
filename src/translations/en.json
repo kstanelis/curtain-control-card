@@ -15,6 +15,7 @@
   "editor.accent": "Accent colour",
   "editor.accent_placeholder": "Theme primary colour",
   "editor.name": "Name",
+  "editor.invert": "Invert direction",
   "editor.style_pill": "Pill",
   "editor.style_fabric": "Fabric",
   "editor.theme_auto": "Auto (HA theme)",

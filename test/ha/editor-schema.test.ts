@@ -22,14 +22,16 @@ describe('editorSchema', () => {
     });
   });
 
-  it('cover picker, then one name field per distinct entity with the HA name as placeholder', () => {
+  it('cover picker, then per distinct entity a name field (HA name as placeholder) and an invert switch', () => {
     expect(curtains.schema).toEqual([
       {
         name: 'entity_ids',
         selector: { entity: { multiple: true, filter: { domain: 'cover' } } },
       },
       { name: 'name:cover.a', default: 'Living left', selector: { text: {} } },
+      { name: 'invert:cover.a', selector: { boolean: {} } },
       { name: 'name:cover.b', default: 'cover.b', selector: { text: {} } },
+      { name: 'invert:cover.b', selector: { boolean: {} } },
     ]);
   });
 
