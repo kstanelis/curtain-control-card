@@ -8,6 +8,7 @@ const base = {
   state: 'open',
   position: 65,
   stateLabel: 'Open',
+  inverted: false,
   features: { open: true, stop: true, close: true, setPosition: true },
 };
 
@@ -31,6 +32,37 @@ describe('makeCurtain', () => {
     expect(makeCurtain({ ...base, position: 140 }).position).toBe(100);
     expect(makeCurtain({ ...base, position: undefined }).position).toBeNull();
     expect(makeCurtain({ ...base, position: 'abc' }).position).toBeNull();
+  });
+
+  describe('inverted', () => {
+    const inv = { ...base, inverted: true };
+
+    it.each([
+      ['open', 'closed'],
+      ['closed', 'open'],
+      ['opening', 'closing'],
+      ['closing', 'opening'],
+      ['unknown', 'unavailable'],
+    ])('state %s reads as %s', (state, shown) => {
+      expect(makeCurtain({ ...inv, state }).state).toBe(shown);
+    });
+
+    it('mirrors the position; no position stays null', () => {
+      expect(makeCurtain({ ...inv, position: 65 }).position).toBe(35);
+      expect(makeCurtain({ ...inv, position: 0 }).position).toBe(100);
+      expect(makeCurtain({ ...inv, position: 140 }).position).toBe(0);
+      expect(makeCurtain({ ...inv, position: undefined }).position).toBeNull();
+    });
+
+    it('swaps the open and close features', () => {
+      const features = { open: true, stop: false, close: false, setPosition: true };
+      expect(makeCurtain({ ...inv, features }).features).toEqual({
+        open: false,
+        stop: false,
+        close: true,
+        setPosition: true,
+      });
+    });
   });
 
   it('is frozen', () => {

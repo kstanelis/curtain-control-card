@@ -20,7 +20,7 @@ export function fakeHass(
       calls.push([domain, service, data]);
       return Promise.resolve();
     },
-    formatEntityState: (s) => s.state.charAt(0).toUpperCase() + s.state.slice(1),
+    formatEntityState: (s, state = s.state) => state.charAt(0).toUpperCase() + state.slice(1),
   };
   if (opts.formatEntityName) {
     hass.formatEntityName = (s) => `HA ${s.entity_id}`;

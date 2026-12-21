@@ -11,6 +11,7 @@ const curtain = (over: Partial<CurtainInput> = {}) =>
     state: 'open',
     position: 65,
     stateLabel: 'Open',
+    inverted: false,
     features: all,
     ...over,
   });

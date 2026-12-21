@@ -34,9 +34,8 @@ export class FakeHass {
     this.log = [];
     // Stable like HA's, so the card's change check only sees entity updates.
     this.callService = this.callService.bind(this);
-    this.formatEntityState = (s) =>
-      ({ open: 'Open', closed: 'Closed', opening: 'Opening', closing: 'Closing' })[s.state] ??
-      s.state;
+    this.formatEntityState = (s, state = s.state) =>
+      ({ open: 'Open', closed: 'Closed', opening: 'Opening', closing: 'Closing' })[state] ?? state;
     this.timer = setInterval(() => this.tick(), TICK_MS);
     this.publish();
   }

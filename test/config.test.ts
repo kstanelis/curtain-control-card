@@ -35,6 +35,22 @@ describe('normalizeConfig', () => {
     ]);
   });
 
+  it('keeps invert only when true', () => {
+    const cfg = normalizeConfig({
+      type: TYPE,
+      entities: [
+        { entity: 'cover.a', invert: true },
+        { entity: 'cover.b', invert: false },
+        { entity: 'cover.c', name: 'C', invert: true },
+      ],
+    });
+    expect(cfg.entities).toEqual([
+      { entity: 'cover.a', invert: true },
+      { entity: 'cover.b' },
+      { entity: 'cover.c', name: 'C', invert: true },
+    ]);
+  });
+
   it('turns a numeric height into px and keeps other lengths', () => {
     expect(normalizeConfig({ type: TYPE, entities: ['cover.a'], height: 400 }).height).toBe(
       '400px',
@@ -101,6 +117,10 @@ describe('normalizeConfig', () => {
     [{ type: TYPE, entities: ['light.x'] }, 'Only cover entities are supported: light.x'],
     [{ type: TYPE, entities: [{ name: 'x' }] }, 'Each entity needs an entity id'],
     [{ type: TYPE, entities: [42] }, 'Each entity needs an entity id'],
+    [
+      { type: TYPE, entities: [{ entity: 'cover.a', invert: 'yes' }] },
+      'invert must be true or false: cover.a',
+    ],
     [{ type: TYPE, entities: ['cover.a'], style: 'x' }, 'style must be pill or fabric'],
     [{ type: TYPE, entities: ['cover.a'], theme: 'x' }, 'theme must be auto, light or dark'],
     [null, 'Invalid configuration'],

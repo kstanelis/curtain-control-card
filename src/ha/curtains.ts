@@ -1,5 +1,6 @@
 import type { EntityConf } from '../config';
 import { makeCurtain, type Curtain } from '../model/curtain';
+import { oppositeState } from '../model/invert';
 import { Feature, supports } from './features';
 import type { HassEntity, HomeAssistant } from './types';
 
@@ -26,6 +27,7 @@ export function entityName(hass: HomeAssistant, entityId: string): string {
 export function toCurtains(hass: HomeAssistant, entities: readonly EntityConf[]): Curtain[] {
   return entities.map((conf, i) => {
     const stateObj = hass.states[conf.entity];
+    const inverted = conf.invert === true;
     const has = (f: number) => stateObj !== undefined && supports(stateObj, f);
     return makeCurtain({
       key: `${String(i)}:${conf.entity}`,
@@ -33,7 +35,10 @@ export function toCurtains(hass: HomeAssistant, entities: readonly EntityConf[])
       name: nameOf(hass, conf, stateObj),
       state: stateObj?.state ?? 'unavailable',
       position: stateObj?.attributes.current_position,
-      stateLabel: stateObj ? hass.formatEntityState(stateObj) : '',
+      stateLabel: stateObj
+        ? hass.formatEntityState(stateObj, inverted ? oppositeState(stateObj.state) : undefined)
+        : '',
+      inverted,
       features: {
         open: has(Feature.OPEN),
         stop: has(Feature.STOP),

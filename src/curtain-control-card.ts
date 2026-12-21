@@ -358,11 +358,12 @@ export class CurtainControlCard extends LitElement {
   }
 
   private press(action: ButtonAction, v: ColumnView): void {
-    if (!this._hass) return;
+    const curtain = this.curtains.get(v.key);
+    if (!this._hass || !curtain) return;
     this.pending.clear(v.key);
     this.requestUpdate();
     // HA already shows a toast for a failed service call; don't leave the rejection unhandled.
-    callCover(this._hass, action, v.entityId).catch(() => undefined);
+    callCover(this._hass, action, curtain).catch(() => undefined);
   }
 
   /** Keyboard: step on keydown (auto-repeat included), one command once all keys are up. */
@@ -401,7 +402,7 @@ export class CurtainControlCard extends LitElement {
       }, PENDING_HOLD_MS),
     );
     const pending = this.pending;
-    callCover(hass, 'set', curtain.entityId, v).catch(() => {
+    callCover(hass, 'set', curtain, v).catch(() => {
       pending.clear(key, v); // only this command's target; a newer one stays
       this.requestUpdate();
     });

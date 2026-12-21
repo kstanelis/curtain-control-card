@@ -1,5 +1,5 @@
 import type { Locator, Page } from '@playwright/test';
-import { DEMO_MOVING, PILL_4, masonry } from './ha-setup';
+import { DEMO_MOVING, INVERTED, PILL_4, masonry } from './ha-setup';
 import { expect, position, setCalls, setPosition, test, trackPoint } from './fixtures';
 
 const MAIN = '/cc-masonry/main';
@@ -78,6 +78,34 @@ test.describe('card on a dashboard', () => {
         .toEqual(['open_cover', 'stop_cover', 'close_cover']);
     } finally {
       await setPosition(ha, id, 40);
+    }
+  });
+
+  test('an inverted cover reads mirrored and gets mirrored commands', async ({
+    page,
+    ha,
+    calls,
+    openView,
+  }) => {
+    await setPosition(ha, INVERTED, 30);
+    const cards = await openView('/cc-masonry/inverted', 1);
+    const column = cards.nth(0).locator('.column').first();
+    try {
+      await expect(column.locator('.readout')).toHaveText('70%');
+      calls.length = 0;
+      const p = await trackPoint(column.locator('.track'), 0.25);
+      await page.mouse.click(p.x, p.y);
+      await expect.poll(() => position(ha, INVERTED)).toBe(25);
+      await expect(column.locator('.readout')).toHaveText('75%');
+      await column.locator('button.open').click();
+      await expect.poll(() => position(ha, INVERTED)).toBe(0);
+      await expect(column.locator('.readout')).toHaveText('100%');
+      expect(calls.filter((c) => c.data.entity_id === INVERTED).map((c) => c.service)).toEqual([
+        'set_cover_position',
+        'close_cover',
+      ]);
+    } finally {
+      await setPosition(ha, INVERTED, 0);
     }
   });
 
