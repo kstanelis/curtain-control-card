@@ -46,10 +46,12 @@ describe('curtain-control-card-editor', () => {
     const f = form(el);
     expect(f.data).toMatchObject({ entity_ids: ['cover.a', 'cover.b'], style: 'fabric' });
     expect(f.schema[0]?.title).toBe('Curtains');
-    expect(f.schema[0]?.schema.map((s) => s.default)).toEqual([
-      undefined,
+    expect(f.schema[0]?.schema.map((s) => s.default ?? s.name)).toEqual([
+      'entity_ids',
       'Living left',
+      'invert:cover.a',
       'cover.b',
+      'invert:cover.b',
     ]);
   });
 
@@ -59,6 +61,7 @@ describe('curtain-control-card-editor', () => {
     expect(f.computeLabel({ name: 'style' })).toBe('Style');
     expect(f.computeLabel({ name: 'accent' })).toBe('Accent colour');
     expect(f.computeLabel({ name: 'name:cover.a' })).toBe('Name · cover.a');
+    expect(f.computeLabel({ name: 'invert:cover.a' })).toBe('Invert direction · cover.a');
     expect(f.computeLabel({ name: 'unknown' })).toBe('unknown');
   });
 

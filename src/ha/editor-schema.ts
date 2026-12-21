@@ -1,5 +1,5 @@
 import { DEFAULTS } from '../config';
-import { NAME_FIELD } from '../model/editor-form';
+import { INVERT_FIELD, NAME_FIELD } from '../model/editor-form';
 
 export type EditorText =
   | 'editor.curtains'
@@ -27,7 +27,7 @@ export interface FormSection {
   schema: FormField[];
 }
 
-/** ha-form schema: Curtains (picker + a name per cover) and Appearance. */
+/** ha-form schema: Curtains (picker + a name and an invert switch per cover) and Appearance. */
 export function editorSchema(
   entityIds: readonly string[],
   haNames: Readonly<Record<string, string>>,
@@ -48,11 +48,10 @@ export function editorSchema(
           name: 'entity_ids',
           selector: { entity: { multiple: true, filter: { domain: 'cover' } } },
         },
-        ...[...new Set(entityIds)].map((id) => ({
-          name: `${NAME_FIELD}${id}`,
-          default: haNames[id] ?? id,
-          selector: { text: {} },
-        })),
+        ...[...new Set(entityIds)].flatMap((id) => [
+          { name: `${NAME_FIELD}${id}`, default: haNames[id] ?? id, selector: { text: {} } },
+          { name: `${INVERT_FIELD}${id}`, selector: { boolean: {} } },
+        ]),
       ],
     },
     {

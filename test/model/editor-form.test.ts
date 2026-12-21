@@ -17,7 +17,10 @@ describe('toForm', () => {
   it('carries names, non-default height and accent', () => {
     const form = toForm(
       cfg({
-        entities: [{ entity: 'cover.a', name: 'Living L' }, 'cover.b'],
+        entities: [
+          { entity: 'cover.a', name: 'Living L' },
+          { entity: 'cover.b', invert: true },
+        ],
         style: 'fabric',
         theme: 'dark',
         height: '50vh',
@@ -27,6 +30,7 @@ describe('toForm', () => {
     expect(form).toEqual({
       entity_ids: ['cover.a', 'cover.b'],
       'name:cover.a': 'Living L',
+      'invert:cover.b': true,
       style: 'fabric',
       theme: 'dark',
       height: '50vh',
@@ -131,6 +135,18 @@ describe('fromForm', () => {
     ).toEqual(['cover.b', { entity: 'cover.a', name: 'A', invert: true }]);
     expect(fromForm(inv, form).entities).toEqual([{ entity: 'cover.a', invert: true }, 'cover.b']);
     expect(fromForm(inv, { ...form, entity_ids: ['cover.b'] }).entities).toEqual(['cover.b']);
+  });
+
+  it('the invert switch writes invert: true; off or anything else writes nothing', () => {
+    const inv = cfg({ entities: [{ entity: 'cover.a', invert: true }, 'cover.b'] });
+    const form = toForm(inv);
+    expect(
+      fromForm(inv, { ...form, 'invert:cover.a': false, 'invert:cover.b': true }).entities,
+    ).toEqual(['cover.a', { entity: 'cover.b', invert: true }]);
+    expect(fromForm(inv, { ...form, 'invert:cover.a': 'yes' }).entities).toEqual([
+      'cover.a',
+      'cover.b',
+    ]);
   });
 
   it('a missing or malformed entity list becomes empty; non-string ids are dropped', () => {

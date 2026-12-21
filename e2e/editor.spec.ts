@@ -79,6 +79,20 @@ test.describe('visual editor', () => {
     });
   });
 
+  test('the invert switch of a cover writes invert: true, and nothing when off again', async ({
+    page,
+  }) => {
+    const editor = await openEditor(page);
+    const toggle = editor.locator('ha-selector-boolean').nth(1).locator('ha-switch');
+    await expect(editor.locator('ha-selector-boolean')).toHaveCount(PILL_4.length);
+    await toggle.click();
+    await expect
+      .poll(async () => (await dialogConfig(page)).entities)
+      .toEqual([PILL_4[0], { entity: PILL_4[1], invert: true }, ...PILL_4.slice(2)]);
+    await toggle.click();
+    await expect.poll(async () => (await dialogConfig(page)).entities).toEqual(PILL_4);
+  });
+
   test('adding a cover through the picker appends it', async ({ page, target }) => {
     const editor = await openEditor(page);
     const picker = editor.locator('ha-entities-picker');

@@ -1,10 +1,12 @@
 import { DEFAULTS, MAX_ENTITIES, type CardConfig, type EntityConf } from '../config';
 
-/** Flat ha-form data: `entity_ids`, `name:<entity id>`, style, theme, height, accent. */
+/** Flat ha-form data: `entity_ids`, `name:<entity id>`, `invert:<entity id>`, style, theme, height, accent. */
 export type FormData = Record<string, unknown>;
 
 /** Form key prefix of a per-cover name field: `name:<entity id>`. */
 export const NAME_FIELD = 'name:';
+/** Form key prefix of a per-cover invert switch: `invert:<entity id>`. */
+export const INVERT_FIELD = 'invert:';
 const str = (v: unknown): string => (typeof v === 'string' ? v.trim() : '');
 
 /**
@@ -28,6 +30,7 @@ export function toForm(config: CardConfig): FormData {
   };
   for (const e of config.entities) {
     if (e.name) data[`${NAME_FIELD}${e.entity}`] = e.name;
+    if (e.invert) data[`${INVERT_FIELD}${e.entity}`] = true;
   }
   if (config.height !== DEFAULTS.height) data.height = config.height;
   if (config.accent) data.accent = config.accent;
@@ -40,13 +43,11 @@ export function fromForm(prev: CardConfig, data: FormData): Record<string, unkno
     .filter((id): id is string => typeof id === 'string' && id !== '')
     .slice(0, MAX_ENTITIES);
   const out: Record<string, unknown> = { ...prev };
-  // The form has no invert field; it stays with its entity.
-  const inverted = new Set(prev.entities.filter((e) => e.invert).map((e) => e.entity));
   out.entities = ids.map((entity) => {
     const conf: EntityConf = { entity };
     const name = str(data[`${NAME_FIELD}${entity}`]);
     if (name) conf.name = name;
-    if (inverted.has(entity)) conf.invert = true;
+    if (data[`${INVERT_FIELD}${entity}`] === true) conf.invert = true;
     return name || conf.invert ? conf : entity;
   });
   const set = (key: string, value: string, fallback?: string) => {
